@@ -5,7 +5,7 @@ import com.racingadventure.model.LeaderboardEntry;
 import java.sql.SQLException;
 import java.util.List;
 
-// Atribusi AI: dibantu AI untuk menambahkan fungsi pengambilan data leaderboard.
+
 public interface ScoreDAO {
 
     void insert(ScoreRecord score) throws SQLException;

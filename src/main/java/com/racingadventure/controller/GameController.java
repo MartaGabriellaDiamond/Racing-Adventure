@@ -1,4 +1,3 @@
-
 package com.racingadventure.controller;
 
 import com.racingadventure.dao.*;
@@ -15,7 +14,7 @@ import java.util.List;
  *
  * @author Marta Gabriella
  */
-// Atribusi AI: dibantu AI untuk menyusun struktur kelas dan validasi sesuai kebutuhan proyek PBO II.
+
 public class GameController {
 
     private final PlayerDAO playerDAO;

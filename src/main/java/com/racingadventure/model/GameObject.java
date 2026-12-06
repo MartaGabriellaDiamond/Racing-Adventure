@@ -3,7 +3,7 @@ package com.racingadventure.model;
 import java.io.Serializable;
 
 /** Induk seluruh objek yang bergerak pada lintasan. */
-// Atribusi AI: dibantu AI untuk menyusun struktur kelas dan validasi sesuai kebutuhan proyek PBO II.
+
 public abstract class GameObject implements Serializable {
     private static final long serialVersionUID = 1L;
     public int x;

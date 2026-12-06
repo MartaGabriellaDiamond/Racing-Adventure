@@ -1,4 +1,3 @@
-
 package com.racingadventure.view;
 
 import com.racingadventure.SoundManager;

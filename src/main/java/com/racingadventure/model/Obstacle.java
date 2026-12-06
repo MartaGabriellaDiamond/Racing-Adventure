@@ -3,7 +3,7 @@ package com.racingadventure.model;
 import java.util.Random;
 
 /** Rintangan kendaraan/boss pada lintasan. */
-// Atribusi AI: dibantu AI untuk menyusun struktur kelas dan validasi sesuai kebutuhan proyek PBO II.
+
 public class Obstacle extends GameObject implements Collidable {
     private static final long serialVersionUID = 1L;
     public int type;

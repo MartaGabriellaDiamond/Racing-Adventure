@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 /** Penyedia koneksi MySQL. Konfigurasi dapat diatur melalui environment variable. */
-// Atribusi AI: dibantu AI untuk menyusun struktur kelas dan validasi sesuai kebutuhan proyek PBO II.
+
 public final class DatabaseConnection {
     private DatabaseConnection() { }
     public static Connection getConnection() throws SQLException {

@@ -11,7 +11,7 @@ import java.nio.file.*;
  *
  * @author Marta Gabriella
  */
-// Atribusi AI: dibantu AI untuk menyusun struktur kelas dan validasi sesuai kebutuhan proyek PBO II.
+
 public class GameSaveService {
 
     private final Path savePath;

@@ -1,7 +1,7 @@
 package com.racingadventure.model;
 
 /** Koin yang dapat dikumpulkan pemain. */
-// Atribusi AI: dibantu AI untuk menyusun struktur kelas dan validasi sesuai kebutuhan proyek PBO II.
+
 public class Coin extends GameObject implements Collidable {
     private static final long serialVersionUID = 1L;
     public Coin(int x, int y) { super(x, y); }

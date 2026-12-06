@@ -1,7 +1,7 @@
 package com.racingadventure.service;
 import java.io.Serializable;
 /** Snapshot progres yang dapat disimpan dan dilanjutkan. */
-// Atribusi AI: dibantu AI untuk menyusun struktur kelas dan validasi sesuai kebutuhan proyek PBO II.
+
 public record GameSaveData(int level, int score, int coins, int nitro, int lives, int carChoice)
         implements Serializable {
     private static final long serialVersionUID = 1L;

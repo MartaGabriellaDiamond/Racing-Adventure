@@ -3,7 +3,7 @@ package com.racingadventure.model;
 import java.io.Serializable;
 
 /** Profil pemain yang disimpan pada basis data. */
-// Atribusi AI: dibantu AI untuk menyusun struktur kelas dan validasi sesuai kebutuhan proyek PBO II.
+
 public class PlayerProfile implements Serializable {
     private static final long serialVersionUID = 1L;
     private int id;

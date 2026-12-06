@@ -2,7 +2,7 @@ package com.racingadventure.dao;
 import com.racingadventure.model.PlayerProfile;
 import java.sql.*;
 import java.util.Optional;
-// Atribusi AI: dibantu AI untuk menyusun struktur kelas dan validasi sesuai kebutuhan proyek PBO II.
+
 public class MySQLPlayerDAO implements PlayerDAO {
     @Override public int saveOrFind(PlayerProfile player) throws SQLException {
         Optional<PlayerProfile> existing = findByName(player.getPlayerName());

@@ -10,7 +10,7 @@ import com.racingadventure.exception.InvalidLevelException;
  *
  * @author Marta Gabriella
  */
-// Atribusi AI: dibantu AI untuk menyusun struktur kelas dan validasi sesuai kebutuhan proyek PBO II.
+
 public class GameSession {
 
     private final Player player;
