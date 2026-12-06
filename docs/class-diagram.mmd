@@ -1,0 +1,74 @@
+
+classDiagram
+    class GameObject {
+      <<abstract>>
+      +int x
+      +int y
+      +moveDown(int)
+      +collisionRadius()* int
+    }
+
+    class Collidable {
+      <<interface>>
+      +collidesWith(int,int,int) boolean
+    }
+
+    GameObject <|-- Obstacle
+    GameObject <|-- Coin
+    GameObject <|-- PowerUp
+
+    Collidable <|.. Obstacle
+    Collidable <|.. Coin
+    Collidable <|.. PowerUp
+
+    class GameSession
+    GameSession *-- Player
+    GameSession o-- LevelConfig
+    GameSession o-- GameObject
+
+    class PlayerProfile
+    class ScoreRecord {
+      +int playerId
+      +int score
+      +int coins
+      +int levelReached
+      +LocalDateTime playedAt
+    }
+
+    PlayerProfile "1" <-- "0..*" ScoreRecord : playerId
+
+    class LeaderboardEntry {
+      +String playerName
+      +int score
+      +int coins
+      +int levelReached
+      +LocalDateTime playedAt
+    }
+
+    class GameController
+    class PlayerDAO
+    class ScoreDAO
+
+    GameController --> PlayerDAO
+    GameController --> ScoreDAO
+    GameController --> ScoreStrategy
+
+    PlayerDAO <|.. MySQLPlayerDAO
+    ScoreDAO <|.. MySQLScoreDAO
+
+    ScoreDAO ..> LeaderboardEntry : retrieves
+    GameController ..> LeaderboardEntry : returns
+    GamePanel ..> LeaderboardEntry : displays
+
+    class ScoreStrategy {
+      <<interface>>
+      +calculate(int,int,int) int
+    }
+
+    ScoreStrategy <|.. ClassicScoreStrategy
+    ScoreStrategy <|.. ChampionScoreStrategy
+
+    GamePanel --> GameSession
+    GamePanel --> GameSaveService
+    GameSaveService --> GameSaveData
+    GamePanel --> GameController
