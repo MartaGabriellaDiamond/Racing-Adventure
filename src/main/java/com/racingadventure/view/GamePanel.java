@@ -120,8 +120,43 @@ public class GamePanel extends JPanel implements KeyListener, AutoCloseable {
         SoundManager.stopMusic();
     }
 
-    /** Menginisialisasi permainan baru dari level pertama. */
     private void newGame() {
+    String nama;
+
+    while (true) {
+        nama = JOptionPane.showInputDialog(
+            this,
+            "Masukkan nama pemain:",
+            "RACING ADVENTURE",
+            JOptionPane.QUESTION_MESSAGE
+        );
+
+        if (nama == null) {
+            return;
+        }
+
+        nama = nama.trim();
+
+        if (!nama.isEmpty()) {
+            break;
+        }
+
+        JOptionPane.showMessageDialog(
+            this,
+            "Nama pemain tidak boleh kosong!",
+            "Peringatan",
+            JOptionPane.WARNING_MESSAGE
+        );
+    }
+
+    try {
+        // Simpan atau cari pemain di database
+        controller.registerPlayer(nama);
+
+        // Atur pemain aktif
+        session.setPlayer(new Player(nama, 0));
+
+        // Reset permainan
         level = 1;
         score = 0;
         coins = 0;
@@ -129,8 +164,20 @@ public class GamePanel extends JPanel implements KeyListener, AutoCloseable {
         lives = 3;
         crashes = 0;
         resultRecorded = false;
+
         startLevel();
+
+    } catch (java.sql.SQLException |
+             com.racingadventure.exception.InvalidPlayerException ex) {
+
+        JOptionPane.showMessageDialog(
+            this,
+            "Gagal menyimpan pemain ke database: " + ex.getMessage(),
+            "Kesalahan Database",
+            JOptionPane.ERROR_MESSAGE
+        );
     }
+}
 
     /** Mengatur ulang kondisi lintasan untuk level aktif. */
     private void startLevel() {

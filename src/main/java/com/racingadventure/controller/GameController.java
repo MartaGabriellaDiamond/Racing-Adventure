@@ -33,6 +33,16 @@ public class GameController {
         this.scoreDAO = scoreDAO;
         this.scoreStrategy = scoreStrategy;
     }
+    
+    public int registerPlayer(String playerName) throws SQLException, InvalidPlayerException {
+    if (playerName == null || playerName.isBlank()) {
+        throw new InvalidPlayerException("Nama pemain wajib diisi.");
+    }
+
+    PlayerProfile profile = new PlayerProfile(0, playerName.trim());
+
+    return playerDAO.saveOrFind(profile);
+}
 
     /**
      * Menyimpan hasil permainan ke database.

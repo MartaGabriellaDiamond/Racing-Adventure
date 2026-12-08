@@ -1,4 +1,3 @@
-
 package com.racingadventure.model;
 
 import java.util.*;
@@ -13,7 +12,7 @@ import com.racingadventure.exception.InvalidLevelException;
 
 public class GameSession {
 
-    private final Player player;
+    private Player player;
     private final Map<Integer, LevelConfig> levels = new LinkedHashMap<>();
     private final List<GameObject> objects = new ArrayList<>();
 
@@ -48,6 +47,10 @@ public class GameSession {
     public Player getPlayer() {
         return player;
     }
+    
+    public void setPlayer(Player player) {
+    this.player = Objects.requireNonNull(player);
+}
 
     /**
      * Mengambil seluruh konfigurasi level yang tersedia.
